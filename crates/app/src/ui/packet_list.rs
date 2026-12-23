@@ -75,7 +75,7 @@ pub fn draw_theme_toggle(app: &mut PcapViewerApp, ui: &mut egui::Ui) {
             let outer = 9.5;
             let start = center + egui::vec2(angle.cos() * inner, angle.sin() * inner);
             let end = center + egui::vec2(angle.cos() * outer, angle.sin() * outer);
-            painter.line_segment([start, end], egui::Stroke::new(1.5, sun_color));
+            painter.line_segment([start, end], egui::Stroke::new(1.5_f32, sun_color));
         }
     } else {
         // Draw moon icon (switch to dark mode)

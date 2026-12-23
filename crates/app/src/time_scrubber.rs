@@ -238,7 +238,7 @@ impl TimeScrubber {
                     );
 
                     painter.rect_filled(bar_rect, 1.0, fill_color);
-                    painter.rect_stroke(bar_rect, 1.0, egui::Stroke::new(0.5, stroke_color));
+                    painter.rect_stroke(bar_rect, 1.0, egui::Stroke::new(0.5_f32, stroke_color));
                 }
             }
 
@@ -248,7 +248,11 @@ impl TimeScrubber {
                 for &timestamp in &self.highlighted_timestamps {
                     let x = rect.min.x
                         + ((timestamp - data_range.min) / time_range) as f32 * rect.width();
-                    painter.vline(x, rect.y_range(), egui::Stroke::new(2.0, highlight_color));
+                    painter.vline(
+                        x,
+                        rect.y_range(),
+                        egui::Stroke::new(2.0_f32, highlight_color),
+                    );
                 }
             }
 
@@ -258,7 +262,7 @@ impl TimeScrubber {
                 for &timestamp in &self.marked_timestamps {
                     let x = rect.min.x
                         + ((timestamp - data_range.min) / time_range) as f32 * rect.width();
-                    painter.vline(x, rect.y_range(), egui::Stroke::new(2.0, mark_color));
+                    painter.vline(x, rect.y_range(), egui::Stroke::new(2.0_f32, mark_color));
                 }
             }
 
@@ -286,12 +290,12 @@ impl TimeScrubber {
                 painter.vline(
                     sel_start_x,
                     rect.y_range(),
-                    egui::Stroke::new(2.0, border_color),
+                    egui::Stroke::new(2.0_f32, border_color),
                 );
                 painter.vline(
                     sel_end_x,
                     rect.y_range(),
-                    egui::Stroke::new(2.0, border_color),
+                    egui::Stroke::new(2.0_f32, border_color),
                 );
             }
 
@@ -310,7 +314,7 @@ impl TimeScrubber {
                     painter.vline(
                         pointer_pos.x,
                         rect.y_range(),
-                        egui::Stroke::new(1.0, hover_color.gamma_multiply(0.5)),
+                        egui::Stroke::new(1.0_f32, hover_color.gamma_multiply(0.5)),
                     );
 
                     // Prepare tooltip
