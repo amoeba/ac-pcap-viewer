@@ -1,5 +1,5 @@
 
-FROM rust:1.91 AS base
+FROM rust:1.100 AS base
 
 RUN cargo install sccache --version ^0.7 && \
     cargo install cargo-chef --version ^0.1 && \
