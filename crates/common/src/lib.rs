@@ -11,6 +11,7 @@ use anyhow::{Context, Result};
 use serde::Serialize;
 use std::io::Read;
 
+pub mod compression;
 pub mod messages;
 pub mod packet_flags;
 pub mod serialization;
@@ -104,7 +105,7 @@ impl PacketParser {
         self.parse_pcap_bytes(&buffer)
     }
 
-    /// Parse PCAP data from bytes
+    /// Parse PCAP data from bytes, which can be compressed with gzip or zstd
     pub fn parse_pcap_bytes(
         &mut self,
         buffer: &[u8],
@@ -113,6 +114,7 @@ impl PacketParser {
         Vec<messages::ParsedMessage>,
         weenie::WeenieDatabase,
     )> {
+        let buffer = &*compression::decompress(buffer)?;
         let mut packets = Vec::new();
         let mut all_messages = Vec::new();
         let mut weenie_db = weenie::WeenieDatabase::new();
