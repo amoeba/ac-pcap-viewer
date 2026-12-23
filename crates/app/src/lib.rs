@@ -652,7 +652,7 @@ impl eframe::App for PcapViewerApp {
                 if is_mobile {
                     ui.label(format!("{} msgs {}", self.messages.len(), debug_info));
                 } else {
-                    ui.label(format!("{} {}", &self.status_message, debug_info));
+                    ui.label(format!("{} {}", self.status_message, debug_info));
                 }
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {

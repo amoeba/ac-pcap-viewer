@@ -11,7 +11,7 @@ None of this would be possible without [trevis](https://github.com/trevis) open 
 ## Features
 
 **Core**
-- Parse PCAP files containing AC network traffic
+- Parse PCAP files containing AC network traffic, including gzip (`.pcap.gz`) and zstd (`.pcap.zst`) compressed ones
 - Reassemble fragmented UDP packets
 - Decode Server-to-Client and Client-to-Server messages
 - Full property dictionaries (int, float, bool, string, data IDs)

@@ -11,4 +11,7 @@ thiserror.workspace = true
 serde = { workspace = true }
 serde_json.workspace = true
 bitflags = "2.4"
+flate2 = "1.1"
 hex = "0.4"
+# Pure Rust, so it also builds for WASM
+ruzstd = "0.9"

@@ -263,7 +263,7 @@ pub fn open_file_dialog(app: &mut PcapViewerApp) {
     use rfd::FileDialog;
 
     if let Some(path) = FileDialog::new()
-        .add_filter("PCAP files", &["pcap", "pcapng"])
+        .add_filter("PCAP files", &["pcap", "pcapng", "gz", "zst"])
         .pick_file()
     {
         app.pending_file_path = Some(path);
